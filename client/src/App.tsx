@@ -8,6 +8,7 @@ import Cases from "./pages/Cases";
 import Contato from "./pages/Contato";
 import Especialistas from "./pages/Especialistas";
 import Home from "./pages/Home";
+import Newsroom from "./pages/Newsroom";
 import NotFound from "./pages/NotFound";
 import Servicos from "./pages/Servicos";
 import Sobre from "./pages/Sobre";
@@ -21,6 +22,7 @@ function Router() {
         <Route path="/servicos" component={Servicos} />
         <Route path="/especialistas" component={Especialistas} />
         <Route path="/cases" component={Cases} />
+        <Route path="/newsroom" component={Newsroom} />
         <Route path="/contato" component={Contato} />
         <Route component={NotFound} />
       </Switch>

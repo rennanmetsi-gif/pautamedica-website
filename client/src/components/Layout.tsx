@@ -10,6 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { href: "/servicos", label: "Serviços" },
     { href: "/especialistas", label: "Especialistas" },
     { href: "/cases", label: "Cases" },
+    { href: "/newsroom", label: "Newsroom" },
     { href: "/contato", label: "Contato" },
   ];
 
