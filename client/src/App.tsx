@@ -4,7 +4,9 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Layout from "./components/Layout";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Cases from "./pages/Cases";
 import Contato from "./pages/Contato";
+import Especialistas from "./pages/Especialistas";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Servicos from "./pages/Servicos";
@@ -17,6 +19,8 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/sobre" component={Sobre} />
         <Route path="/servicos" component={Servicos} />
+        <Route path="/especialistas" component={Especialistas} />
+        <Route path="/cases" component={Cases} />
         <Route path="/contato" component={Contato} />
         <Route component={NotFound} />
       </Switch>
