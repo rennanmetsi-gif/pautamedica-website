@@ -1,6 +1,9 @@
-import { Link } from "wouter";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Globe, Users, Award, Newspaper } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe, Users, Award, Newspaper, X } from "lucide-react";
+import { Link } from "wouter";
+import PreContactForm from "@/components/PreContactForm";
+import { generateWhatsAppURL } from "@/lib/whatsapp";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -17,6 +20,19 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleWhatsAppFormSubmit = (data: { name: string; phone: string; email: string }) => {
+    setIsSubmitting(true);
+    const whatsappURL = generateWhatsAppURL("11976628211", data.name, data.email, data.phone);
+    setTimeout(() => {
+      window.open(whatsappURL, "_blank");
+      setIsSubmitting(false);
+      setShowWhatsAppModal(false);
+    }, 500);
+  };
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -55,12 +71,15 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contato">
-                <a className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-sm font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors group">
-                  Agendar Diagnóstico
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Link>
+              <a 
+                href="https://calendly.com/rennanmetsi-pautamedica/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-sm font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors group"
+              >
+                Agendar Diagnóstico
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
               <Link href="/servicos">
                 <a className="inline-flex items-center justify-center px-8 py-4 border border-black text-black text-sm font-bold uppercase tracking-widest hover:bg-neutral-50 transition-colors">
                   Conhecer Serviços
@@ -173,13 +192,35 @@ export default function Home() {
           <p className="text-xl text-neutral-600 font-light mb-12">
             Agende um diagnóstico de mídia gratuito e descubra o potencial da sua autoridade.
           </p>
-          <Link href="/contato">
-            <a className="inline-flex items-center justify-center px-10 py-5 bg-black text-white text-base font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors">
-              Falar com Especialista
-            </a>
-          </Link>
+          <button
+            onClick={() => setShowWhatsAppModal(true)}
+            className="inline-flex items-center justify-center px-10 py-5 bg-black text-white text-base font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors"
+          >
+            Falar com Especialista
+          </button>
         </div>
       </section>
+
+      {/* WhatsApp Modal */}
+      {showWhatsAppModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-md w-full p-8 relative">
+            <button
+              onClick={() => setShowWhatsAppModal(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-neutral-100 rounded-lg transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <h2 className="text-2xl font-bold mb-6">Vamos Conversar?</h2>
+            <p className="text-neutral-600 mb-8">
+              Preencha seus dados e entraremos em contato via WhatsApp.
+            </p>
+
+            <PreContactForm onSubmit={handleWhatsAppFormSubmit} isLoading={isSubmitting} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
