@@ -8,9 +8,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { href: "/", label: "Home" },
     { href: "/sobre", label: "Quem Somos" },
     { href: "/servicos", label: "Serviços" },
-    { href: "/especialistas", label: "Especialistas" },
-    { href: "/cases", label: "Cases" },
-    { href: "/newsroom", label: "Newsroom" },
+    { href: "/especialistas", label: "Especialistas", comingSoon: true },
+    { href: "/cases", label: "Cases", comingSoon: true },
+    { href: "/newsroom", label: "Newsroom", comingSoon: true },
     { href: "/contato", label: "Contato" },
   ];
 
@@ -26,28 +26,37 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           <nav className="hidden md:flex gap-8">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <a
-                  className={cn(
-                    "text-sm font-medium uppercase tracking-widest hover:text-primary/70 transition-colors relative group",
-                    location === item.href ? "text-primary" : "text-muted-foreground"
-                  )}
-                >
-                  {item.label}
-                  <span className={cn(
-                    "absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full",
-                    location === item.href ? "w-full" : ""
-                  )} />
-                </a>
-              </Link>
+              item.comingSoon ? (
+                <div key={item.href} className="relative group">
+                  <span className="text-sm font-medium uppercase tracking-widest text-muted-foreground cursor-not-allowed opacity-50 hover:opacity-70 transition-opacity">
+                    {item.label}
+                  </span>
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1 bg-black text-white text-xs font-semibold rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                    Em breve
+                  </div>
+                </div>
+              ) : (
+                <Link key={item.href} href={item.href}>
+                  <a
+                    className={cn(
+                      "text-sm font-medium uppercase tracking-widest hover:text-primary/70 transition-colors relative group",
+                      location === item.href ? "text-primary" : "text-muted-foreground"
+                    )}
+                  >
+                    {item.label}
+                    <span className={cn(
+                      "absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full",
+                      location === item.href ? "w-full" : ""
+                    )} />
+                  </a>
+                </Link>
+              )
             ))}
           </nav>
 
-          <Link href="/contato">
-            <a className="hidden md:inline-flex items-center justify-center px-6 py-2 text-sm font-bold uppercase tracking-widest border border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-              Agendar Reunião
-            </a>
-          </Link>
+          <a href="https://calendly.com/rennanmetsi-pautamedica/30min" target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex items-center justify-center px-6 py-2 text-sm font-bold uppercase tracking-widest border border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300">
+            Agendar Reunião
+          </a>
         </div>
       </header>
 
@@ -70,9 +79,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4">
                 {navItems.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href}>
-                      <a className="text-neutral-300 hover:text-white transition-colors">{item.label}</a>
-                    </Link>
+                    {item.comingSoon ? (
+                      <span className="text-neutral-500 cursor-not-allowed opacity-50">{item.label} <span className="text-xs">(em breve)</span></span>
+                    ) : (
+                      <Link href={item.href}>
+                        <a className="text-neutral-300 hover:text-white transition-colors">{item.label}</a>
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -81,9 +94,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-500">Contato</h3>
               <ul className="space-y-4 text-neutral-300">
-                <li>contato@pautamedica.com.br</li>
+                <li><a href="mailto:rennanmetsi@pautamedica.com.br" className="hover:text-white transition-colors">rennanmetsi@pautamedica.com.br</a></li>
                 <li>São Paulo, SP</li>
-                <li>(11) 99999-9999</li>
+                <li><a href="tel:11976628211" className="hover:text-white transition-colors">(11) 97662-8211</a></li>
               </ul>
             </div>
           </div>

@@ -1,6 +1,22 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, MessageCircle, Calendar } from "lucide-react";
+import { useState } from "react";
+import PreContactForm from "@/components/PreContactForm";
+import { generateWhatsAppURL } from "@/lib/whatsapp";
 
 export default function Contato() {
+  const [showWhatsAppForm, setShowWhatsAppForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleWhatsAppFormSubmit = (data: { name: string; phone: string; email: string }) => {
+    setIsSubmitting(true);
+    const whatsappURL = generateWhatsAppURL("11976628211", data.name, data.email, data.phone);
+    setTimeout(() => {
+      window.open(whatsappURL, "_blank");
+      setIsSubmitting(false);
+      setShowWhatsAppForm(false);
+    }, 500);
+  };
+
   return (
     <div className="pt-20 pb-32">
       <div className="container mx-auto px-6">
@@ -21,7 +37,9 @@ export default function Contato() {
                 <Phone className="w-6 h-6 mr-6 mt-1" />
                 <div>
                   <h3 className="text-lg font-bold uppercase tracking-widest mb-1">Telefone</h3>
-                  <p className="text-neutral-600 text-lg">(11) 99999-9999</p>
+                  <a href="tel:11976628211" className="text-neutral-600 text-lg hover:text-black transition-colors">
+                    (11) 97662-8211
+                  </a>
                 </div>
               </div>
               
@@ -29,7 +47,9 @@ export default function Contato() {
                 <Mail className="w-6 h-6 mr-6 mt-1" />
                 <div>
                   <h3 className="text-lg font-bold uppercase tracking-widest mb-1">E-mail</h3>
-                  <p className="text-neutral-600 text-lg">contato@pautamedica.com.br</p>
+                  <a href="mailto:rennanmetsi@pautamedica.com.br" className="text-neutral-600 text-lg hover:text-black transition-colors">
+                    rennanmetsi@pautamedica.com.br
+                  </a>
                 </div>
               </div>
               
@@ -38,7 +58,6 @@ export default function Contato() {
                 <div>
                   <h3 className="text-lg font-bold uppercase tracking-widest mb-1">Endereço</h3>
                   <p className="text-neutral-600 text-lg">
-                    Av. Paulista, 1000 - Bela Vista<br/>
                     São Paulo - SP
                   </p>
                 </div>
@@ -48,38 +67,55 @@ export default function Contato() {
 
           {/* Form */}
           <div className="bg-neutral-50 p-10 md:p-16 border border-neutral-200">
-            <h2 className="text-2xl font-bold mb-8">Envie uma mensagem</h2>
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold uppercase tracking-widest text-neutral-500">Nome</label>
-                  <input type="text" className="w-full bg-white border border-neutral-300 p-4 focus:outline-none focus:border-black transition-colors" placeholder="Seu nome" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold uppercase tracking-widest text-neutral-500">E-mail</label>
-                  <input type="email" className="w-full bg-white border border-neutral-300 p-4 focus:outline-none focus:border-black transition-colors" placeholder="seu@email.com" />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-bold uppercase tracking-widest text-neutral-500">Assunto</label>
-                <select className="w-full bg-white border border-neutral-300 p-4 focus:outline-none focus:border-black transition-colors appearance-none">
-                  <option>Quero ser cliente</option>
-                  <option>Sou jornalista (Imprensa)</option>
-                  <option>Parcerias</option>
-                  <option>Outros</option>
-                </select>
-              </div>
+            {!showWhatsAppForm ? (
+              <>
+                <h2 className="text-2xl font-bold mb-8">Como podemos ajudar?</h2>
+                <div className="space-y-4">
+                  <button
+                    onClick={() => setShowWhatsAppForm(true)}
+                    className="w-full flex items-center justify-center gap-3 bg-green-500 text-white font-bold uppercase tracking-widest py-4 hover:bg-green-600 transition-colors"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    Fale Conosco via WhatsApp
+                  </button>
 
-              <div className="space-y-2">
-                <label className="text-sm font-bold uppercase tracking-widest text-neutral-500">Mensagem</label>
-                <textarea className="w-full bg-white border border-neutral-300 p-4 h-40 focus:outline-none focus:border-black transition-colors resize-none" placeholder="Como podemos ajudar?"></textarea>
-              </div>
+                  <a
+                    href="https://calendly.com/rennanmetsi-pautamedica/30min"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-3 bg-black text-white font-bold uppercase tracking-widest py-4 hover:bg-neutral-800 transition-colors"
+                  >
+                    <Calendar className="w-5 h-5" />
+                    Agendar Reunião
+                  </a>
 
-              <button type="submit" className="w-full bg-black text-white font-bold uppercase tracking-widest py-5 hover:bg-neutral-800 transition-colors">
-                Enviar Mensagem
-              </button>
-            </form>
+                  <a
+                    href="mailto:rennanmetsi@pautamedica.com.br"
+                    className="w-full flex items-center justify-center gap-3 bg-neutral-200 text-black font-bold uppercase tracking-widest py-4 hover:bg-neutral-300 transition-colors"
+                  >
+                    <Mail className="w-5 h-5" />
+                    Enviar E-mail
+                  </a>
+                </div>
+
+                <div className="mt-8 pt-8 border-t border-neutral-300">
+                  <p className="text-sm text-neutral-600 text-center">
+                    Responderemos em até 24 horas durante dias úteis.
+                  </p>
+                </div>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={() => setShowWhatsAppForm(false)}
+                  className="text-sm text-neutral-600 hover:text-black mb-6 transition-colors"
+                >
+                  ← Voltar
+                </button>
+                <h2 className="text-2xl font-bold mb-8">Seus Dados</h2>
+                <PreContactForm onSubmit={handleWhatsAppFormSubmit} isLoading={isSubmitting} />
+              </>
+            )}
           </div>
         </div>
       </div>
